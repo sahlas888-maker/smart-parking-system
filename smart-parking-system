@@ -1,0 +1,92 @@
+1 #include
+2
+3 // Port definitions
+4 sbit IR1 = P1^0; // IR sensor 1
+5 sbit IR2 = P1^2; // IR sensor 2
+6 sbit IR3 = P1^4; // IR sensor 3
+7 sbit IR4 = P1^6; // IR sensor 4
+8 sbit RedLED1 = P2^0;
+9 sbit GreenLED1 = P2^4;
+10 sbit RedLED2 = P2^1;
+11 sbit GreenLED2 = P2^5;
+12 sbit RedLED3 = P2^2;
+13 sbit GreenLED3 = P2^6;
+14 sbit RedLED4 = P2^3;
+15 sbit GreenLED4 = P2^7;
+16
+17 // Seven-segment display codes
+18 unsigned char sevenSegmentCodes[] = {0xC0, 0xF9, 0xA4, 0xB0,
+0x99, 0x92, 0x82, 0xF8, 0x80, 0x90}; 19
+20 void Delay(void); // Delay function prototype
+21 void LED_Control(void); // LED control function prototype
+22 void DisplayNumber(unsigned char num); // Display number on 7-
+segment
+23
+24 void main() {
+25 unsigned char count;
+26
+27 P1 = 0xFF; // Initialize Port 1 (inputs for IR sensors)
+28 P2 = 0x00; // Initialize Port 2 (LEDs control)
+29 P0 = 0xFF; // Initialize Port 0 (seven-segment display)
+30
+31 while (1) {
+32 count = 0;
+33
+34 // Check each IR sensor and increment count if a car is detected
+35 if (!IR1) count++;
+36 if (!IR2) count++;
+37 if (!IR3) count++;
+38 if (!IR4) count++;
+39
+40 LED_Control(); // Update LED status
+41 DisplayNumber(count); // Update 7-segment display with the count 42
+Delay();
+43 }
+44
+45 void LED_Control(void) {
+46 // Update LEDs based on IR sensor inputs 47 if (!IR1) {
+48 RedLED1 = 1;
+49 GreenLED1 = 0; 50
+} else {
+51 RedLED1 = 0;
+52 GreenLED1 = 1;
+53 }
+54
+55 if (!IR2) {
+56 RedLED2 = 1;
+57 GreenLED2 = 0; 58 }
+else {
+59 RedLED2 = 0;
+60 GreenLED2 = 1; 61 }
+62
+63 if (!IR3) {
+64 RedLED3 = 1;
+65 GreenLED3 = 0; 66
+} else {
+67 RedLED3 = 0;
+68 GreenLED3 = 1;
+69 }
+70
+71 if (!IR4) {
+72 RedLED4 = 1;
+73 GreenLED4 = 0;
+74 } else {
+75 RedLED4 = 0;
+76 GreenLED4 = 1;
+77 }
+78 } 79
+80 void DisplayNumber(unsigned char num)
+{
+81
+// Display the number on the 7-segment
+display
+82 P0 = sevenSegmentCodes[num]; 83 }
+84
+85 void Delay(void) {
+86 unsigned int i, j;
+87
+88 for (i = 0; i < 225; i++) {
+89 for (j = 0; j < 225; j++);
+90 }
+91 }
+92
